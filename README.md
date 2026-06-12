@@ -1,21 +1,12 @@
-<<<<<<< HEAD
-# wochenplaner
+# Weekly Planner App (Flutter)
 
-A new Flutter project.
+A simple and minimal weekly planner built with Flutter for Android and desktop platforms.
 
-## Getting Started
+This app is designed to provide a clean and lightweight planning experience, focusing on clarity and simplicity rather than complex features. It is especially intended to be easy to use and not overwhelming.
 
-This project is a starting point for a Flutter application.
+## Planned Features
 
-A few resources to get you started if this is your first Flutter project:
-
-- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
-
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
-=======
-# FlutterWochenplan
-A Flutter project.
->>>>>>> a11f0aa470cefce7e6fe7b81397a9a302f21324f
+- Weekly overview (Monday to Sunday)
+- Time-based and non-time-based layouts
+- Clean and simple UI
+- Cross-platform support (Android, Windows, Web)
