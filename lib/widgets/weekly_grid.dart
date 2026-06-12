@@ -6,11 +6,13 @@ typedef WeeklyGridCellTap =
 class WeeklyGrid extends StatelessWidget {
   final String? selectedCellKey;
   final WeeklyGridCellTap onCellTap;
+  final WeeklyGridCellTap? onCellDoubleTap;
 
   const WeeklyGrid({
     super.key,
     required this.selectedCellKey,
     required this.onCellTap,
+    this.onCellDoubleTap,
   });
 
   static const _days = [
@@ -76,19 +78,27 @@ class WeeklyGrid extends StatelessWidget {
                     final cellKey = '$hourIndex-$dayIndex';
                     final isSelected = selectedCellKey == cellKey;
 
-                    return InkWell(
-                      onTap: () => onCellTap(cellKey, hour, day),
-                      child: Container(
-                        height: 48,
-                        color:
-                            isSelected
-                                ? Colors.blue.shade400
-                                : Colors.transparent,
-                        child: Center(
-                          child: Text(
-                            '',
-                            style: TextStyle(
-                              color: isSelected ? Colors.white : Colors.black,
+                    return GestureDetector(
+                      behavior: HitTestBehavior.opaque,
+                      onTapDown: (_) => onCellTap(cellKey, hour, day),
+                      onDoubleTap:
+                          onCellDoubleTap != null
+                              ? () => onCellDoubleTap!(cellKey, hour, day)
+                              : null,
+                      child: MouseRegion(
+                        cursor: SystemMouseCursors.click,
+                        child: Container(
+                          height: 48,
+                          color:
+                              isSelected
+                                  ? Colors.blue.shade400
+                                  : Colors.transparent,
+                          child: Center(
+                            child: Text(
+                              '',
+                              style: TextStyle(
+                                color: isSelected ? Colors.white : Colors.black,
+                              ),
                             ),
                           ),
                         ),
