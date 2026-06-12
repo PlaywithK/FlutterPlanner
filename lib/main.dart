@@ -17,8 +17,15 @@ class MyApp extends StatelessWidget {
   }
 }
 
-class WeekPlannerScreen extends StatelessWidget {
+class WeekPlannerScreen extends StatefulWidget {
   const WeekPlannerScreen({super.key});
+
+  @override
+  State<WeekPlannerScreen> createState() => _WeekPlannerScreenState();
+}
+
+class _WeekPlannerScreenState extends State<WeekPlannerScreen> {
+  Map<String, String>? selectedCell;
 
   @override
   Widget build(BuildContext context) {
@@ -74,23 +81,54 @@ class WeekPlannerScreen extends StatelessWidget {
               ),
               ...hours.asMap().entries.map(
                 (entry) {
-                  final index = entry.key;
+                  final hourIndex = entry.key;
                   final hour = entry.value;
                   return TableRow(
                     decoration: BoxDecoration(
-                      color: index.isEven ? Colors.white : Colors.grey.shade50,
+                      color:
+                          hourIndex.isEven ? Colors.white : Colors.grey.shade50,
                     ),
                     children: [
                       Padding(
                         padding: const EdgeInsets.all(12),
                         child: Text(hour),
                       ),
-                      ...List.generate(
-                        days.length,
-                        (_) => const SizedBox(
-                          height: 48,
-                          child: Center(child: Text('')),
-                        ),
+                      ...days.asMap().entries.map(
+                        (dayEntry) {
+                          final dayIndex = dayEntry.key;
+                          final day = dayEntry.value;
+                          final cellKey =
+                              "$hourIndex-$dayIndex";
+                          final isSelected = selectedCell?["key"] == cellKey;
+
+                          return InkWell(
+                            onTap: () {
+                              setState(() {
+                                selectedCell = {
+                                  "key": cellKey,
+                                  "hour": hour,
+                                  "day": day,
+                                };
+                              });
+                            },
+                            child: Container(
+                              height: 48,
+                              color: isSelected
+                                  ? Colors.blue.shade400
+                                  : Colors.transparent,
+                              child: Center(
+                                child: Text(
+                                  '',
+                                  style: TextStyle(
+                                    color: isSelected
+                                        ? Colors.white
+                                        : Colors.black,
+                                  ),
+                                ),
+                              ),
+                            ),
+                          );
+                        },
                       ),
                     ],
                   );
