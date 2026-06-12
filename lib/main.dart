@@ -41,47 +41,62 @@ class WeekPlannerScreen extends StatelessWidget {
       appBar: AppBar(title: const Text("Wochenplaner")),
       body: SingleChildScrollView(
         scrollDirection: Axis.horizontal,
-        child: SingleChildScrollView(
-          child: DataTable(
-            columnSpacing: 20,
-            columns: [
-              const DataColumn(label: Text("Zeit")),
-              ...days.map(
-                (day) => DataColumn(
-                  label: Container(
-                    color: Colors.grey.shade200,
-                    padding: const EdgeInsets.all(8),
+        child: Padding(
+          padding: const EdgeInsets.all(12),
+          child: Table(
+            border: TableBorder.all(color: Colors.grey.shade300, width: 1),
+            defaultVerticalAlignment: TableCellVerticalAlignment.middle,
+            defaultColumnWidth: const FixedColumnWidth(120),
+            columnWidths: const {
+              0: FixedColumnWidth(80),
+            },
+            children: [
+              TableRow(
+                decoration: BoxDecoration(color: Colors.grey.shade200),
+                children: [
+                  const Padding(
+                    padding: EdgeInsets.all(12),
                     child: Text(
-                      day,
-                      style: const TextStyle(fontWeight: FontWeight.bold),
+                      'Zeit',
+                      style: TextStyle(fontWeight: FontWeight.bold),
                     ),
                   ),
-                ),
+                  ...days.map(
+                    (day) => Padding(
+                      padding: const EdgeInsets.all(12),
+                      child: Text(
+                        day,
+                        style: const TextStyle(fontWeight: FontWeight.bold),
+                      ),
+                    ),
+                  ),
+                ],
               ),
-            ],
-            rows:
-                hours.map((hour) {
-                  return DataRow(
-                    cells: [
-                      DataCell(Text(hour)),
+              ...hours.asMap().entries.map(
+                (entry) {
+                  final index = entry.key;
+                  final hour = entry.value;
+                  return TableRow(
+                    decoration: BoxDecoration(
+                      color: index.isEven ? Colors.white : Colors.grey.shade50,
+                    ),
+                    children: [
+                      Padding(
+                        padding: const EdgeInsets.all(12),
+                        child: Text(hour),
+                      ),
                       ...List.generate(
-                        7,
-                        (index) => DataCell(
-                          Container(
-                            width: 80,
-                            height: 40,
-                            decoration: BoxDecoration(
-                              border: Border.all(
-                                color: Colors.grey,
-                                width: 0.5,
-                              ),
-                            ),
-                          ),
+                        days.length,
+                        (_) => const SizedBox(
+                          height: 48,
+                          child: Center(child: Text('')),
                         ),
                       ),
                     ],
                   );
-                }).toList(),
+                },
+              ),
+            ],
           ),
         ),
       ),
