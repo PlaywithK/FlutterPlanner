@@ -1,0 +1,13 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="17.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <CustomBuild Include="C:\Users\playw\Documents\Flutter\projects\wochenplaner\build\windows\x64\CMakeFiles\11a68fa0d31877a5c3ea623377ddbd04\generate.stamp.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+  </ItemGroup>
+  <ItemGroup>
+    <Filter Include="CMake Rules">
+      <UniqueIdentifier>{FC35A455-FFAF-3197-9BA9-36FD20492103}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+</Project>
