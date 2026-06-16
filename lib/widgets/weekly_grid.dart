@@ -1,16 +1,20 @@
 import 'package:flutter/material.dart';
 
+import '../data/appointment.dart';
+
 typedef WeeklyGridCellTap =
     void Function(String cellKey, String hour, String day);
 
 class WeeklyGrid extends StatelessWidget {
   final String? selectedCellKey;
+  final List<Appointment> appointments;
   final WeeklyGridCellTap onCellTap;
   final WeeklyGridCellTap? onCellDoubleTap;
 
   const WeeklyGrid({
     super.key,
     required this.selectedCellKey,
+    required this.appointments,
     required this.onCellTap,
     this.onCellDoubleTap,
   });
@@ -78,6 +82,14 @@ class WeeklyGrid extends StatelessWidget {
                     final cellKey = '$hourIndex-$dayIndex';
                     final isSelected = selectedCellKey == cellKey;
 
+                    final appointmentIndex = appointments.indexWhere(
+                      (appointment) => appointment.cellKey == cellKey,
+                    );
+                    final Appointment? appointment =
+                        appointmentIndex != -1
+                            ? appointments[appointmentIndex]
+                            : null;
+
                     return GestureDetector(
                       behavior: HitTestBehavior.opaque,
                       onTapDown: (_) => onCellTap(cellKey, hour, day),
@@ -88,19 +100,57 @@ class WeeklyGrid extends StatelessWidget {
                       child: MouseRegion(
                         cursor: SystemMouseCursors.click,
                         child: Container(
-                          height: 48,
-                          color:
-                              isSelected
-                                  ? Colors.blue.shade400
-                                  : Colors.transparent,
-                          child: Center(
-                            child: Text(
-                              '',
-                              style: TextStyle(
-                                color: isSelected ? Colors.white : Colors.black,
-                              ),
-                            ),
+                          height: 72,
+                          decoration: BoxDecoration(
+                            color:
+                                appointment != null
+                                    ? isSelected
+                                        ? Colors.blue.shade400
+                                        : Colors.blue.shade100
+                                    : isSelected
+                                    ? Colors.blue.shade400
+                                    : Colors.transparent,
                           ),
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 8,
+                            vertical: 4,
+                          ),
+                          child:
+                              appointment == null
+                                  ? const SizedBox.shrink()
+                                  : Column(
+                                    mainAxisAlignment: MainAxisAlignment.center,
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
+                                    children: [
+                                      Text(
+                                        appointment.title,
+                                        overflow: TextOverflow.ellipsis,
+                                        style: TextStyle(
+                                          fontWeight: FontWeight.bold,
+                                          color:
+                                              isSelected
+                                                  ? Colors.white
+                                                  : Colors.blue.shade900,
+                                        ),
+                                      ),
+                                      if (appointment.description.isNotEmpty)
+                                        const SizedBox(height: 4),
+                                      if (appointment.description.isNotEmpty)
+                                        Text(
+                                          appointment.description,
+                                          maxLines: 2,
+                                          overflow: TextOverflow.ellipsis,
+                                          style: TextStyle(
+                                            fontSize: 12,
+                                            color:
+                                                isSelected
+                                                    ? Colors.white70
+                                                    : Colors.blue.shade800,
+                                          ),
+                                        ),
+                                    ],
+                                  ),
                         ),
                       ),
                     );

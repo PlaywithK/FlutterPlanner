@@ -1,8 +1,14 @@
 ﻿import 'package:flutter/material.dart';
+import 'package:hive_flutter/hive_flutter.dart';
 
+import 'data/appointment.dart';
 import 'screens/weekly_screen.dart';
 
-void main() {
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await Hive.initFlutter();
+  Hive.registerAdapter(AppointmentAdapter());
+  await Hive.openBox<Appointment>('appointments');
   runApp(const MyApp());
 }
 

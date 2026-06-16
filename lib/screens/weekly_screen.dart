@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:hive_flutter/hive_flutter.dart';
 
+import '../data/appointment.dart';
 import '../widgets/weekly_grid.dart';
 import '../widgets/appointment_popup.dart';
 
@@ -13,6 +15,27 @@ class WeekPlannerScreen extends StatefulWidget {
 class _WeekPlannerScreenState extends State<WeekPlannerScreen> {
   String? selectedCellKey;
   OverlayEntry? _overlayEntry;
+  late Box<Appointment> _appointmentBox;
+  List<Appointment> _appointments = [];
+
+  @override
+  void initState() {
+    super.initState();
+    _appointmentBox = Hive.box<Appointment>('appointments');
+    _loadAppointments();
+  }
+
+  void _loadAppointments() {
+    setState(() {
+      _appointments = _appointmentBox.values.toList();
+    });
+  }
+
+  void _saveAppointment(Appointment appointment) {
+    _appointmentBox.put(appointment.cellKey, appointment);
+    _loadAppointments();
+    _removeOverlay();
+  }
 
   void _removeOverlay() {
     if (_overlayEntry != null) {
@@ -36,24 +59,25 @@ class _WeekPlannerScreenState extends State<WeekPlannerScreen> {
   void _showCreateAppointmentOverlay(String cellKey, String hour, String day) {
     _overlayEntry?.remove();
 
+    final Appointment? existingAppointment = _appointmentBox.get(cellKey);
+
     final entry = OverlayEntry(
       builder: (context) {
         return Material(
           color: Colors.black54,
           child: GestureDetector(
             behavior: HitTestBehavior.opaque,
-            onTap: () {
-              _removeOverlay();
-            },
+            onTap: _removeOverlay,
             child: Center(
               child: GestureDetector(
                 onTap: () {},
                 child: AppointmentPopup(
+                  cellKey: cellKey,
                   hour: hour,
                   day: day,
-                  onClose: () {
-                    _removeOverlay();
-                  },
+                  initialAppointment: existingAppointment,
+                  onSave: _saveAppointment,
+                  onClose: _removeOverlay,
                 ),
               ),
             ),
@@ -62,7 +86,7 @@ class _WeekPlannerScreenState extends State<WeekPlannerScreen> {
       },
     );
 
-    Overlay.of(context)?.insert(entry);
+    Overlay.of(context).insert(entry);
     _overlayEntry = entry;
   }
 
@@ -72,6 +96,7 @@ class _WeekPlannerScreenState extends State<WeekPlannerScreen> {
       appBar: AppBar(title: const Text('Wochenplaner')),
       body: WeeklyGrid(
         selectedCellKey: selectedCellKey,
+        appointments: _appointments,
         onCellTap: _handleCellTap,
         onCellDoubleTap: _handleCellDoubleTap,
       ),
